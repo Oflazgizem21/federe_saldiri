@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bgt-fl"
+version = "1.0.0"
+description = "BGT ödevi: şifreli iletişim kullanan federe öğrenme tabanlı saldırı tespiti"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = [
+    "flwr==1.44.0",          # ödev: sürüm sabit
+    "torch",
+    "numpy",
+    "pandas",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["bgt_fl"]
+
+[tool.flwr.app]
+publisher = "bgt-ogrenci"
+# FAB paketine YALNIZCA kod girer (anahtar, sertifika, veri, sonuç girmez).
+# Veri ve sonuç yolları için süreçleri başlatmadan önce:  export BGT_PROJE=$(pwd)
+fab-include = ["bgt_fl/**/*.py"]
+
+[tool.flwr.app.components]
+serverapp = "bgt_fl.server_app:app"
+clientapp = "bgt_fl.client_app:app"
+
+# Varsayılan = E3 (IID, FedAvg, zehirleme yok). Diğer deneyler `flwr run -c` ile geçersiz kılınır
+# (bkz. scripts/deney_calistir.sh).
+[tool.flwr.app.config]
+exp-name = "E3"
+seed = 42
+dagilim = "iid"          # iid | noniid
+aggregator = "fedavg"    # fedavg | fedmedian | fedtrimmedavg
+flip-rate = 0.0          # 0.0 | 0.3 | 0.6 | 1.0  (yalnızca İstemci 1)
+num-rounds = 10
+local-epochs = 1

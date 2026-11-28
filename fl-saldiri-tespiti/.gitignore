@@ -1,0 +1,10 @@
+# Gizli / üretilen dosyalar — TESLİM EDİLMEZ
+keys/*.key
+certs/*.key
+certs/yanlis/*.key
+certs/ca.srl
+.flwr_home/
+logs/*.db
+logs/pid/
+__pycache__/
+*.pyc

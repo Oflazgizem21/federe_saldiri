@@ -1,0 +1,7 @@
+# Ödev: Flower sürümü sabit (bağımlılık kilidi). Kendi ortamınızda `pip freeze > requirements.lock.txt` ile tam kilit üretin.
+flwr==1.44.0
+torch
+numpy
+pandas
+matplotlib
+cryptography
